@@ -1,0 +1,92 @@
+/* ============================================================
+   SHARED PIECES — opening screen, UK/Pakistan switch, small
+   messages, phone bottom bar, form fields, phone layout of the
+   header and footer.
+   ============================================================ */
+@keyframes pop { 0% { transform: scale(.6); opacity: 0; } 70% { transform: scale(1.08); } 100% { transform: scale(1); opacity: 1; } }
+@keyframes shimmer { to { background-position: -200% 0; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+body.lock { overflow: hidden; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* Opening screen: a small clock that spins, then lifts away */
+.loader { position: fixed; inset: 0; z-index: 200; background: #0a0a0a; color: #f4f1ea; display: grid; place-items: center; transition: transform .9s cubic-bezier(.7, 0, .2, 1), visibility 0s .9s; }
+.loader.done { transform: translateY(-100%); visibility: hidden; }
+.loader-inner { display: grid; justify-items: center; gap: 14px; }
+.loader-ring { width: 86px; height: 86px; border-radius: 50%; border: 1px solid rgba(201, 164, 103, .35); position: relative; }
+.loader-ring::before, .loader-ring::after { content: ""; position: absolute; left: 50%; bottom: 50%; width: 2px; margin-left: -1px; background: #c9a467; transform-origin: bottom; border-radius: 2px; }
+.loader-ring::before { height: 34px; animation: spin 1.2s linear infinite; }
+.loader-ring::after { height: 22px; background: #f4f1ea; animation: spin 7s linear infinite; }
+.loader .logo { color: #f4f1ea; font-size: 3rem; }
+.loader small { letter-spacing: .34em; font-size: .6rem; color: #a39e93; font-style: italic; }
+
+/* UK / Pakistan switch */
+.region { display: inline-flex; border: 1px solid var(--line); border-radius: 40px; padding: 3px; position: relative; align-self: center; }
+.region button { position: relative; z-index: 1; width: 42px; padding: 6px 0; font-size: .7rem; letter-spacing: .12em; font-weight: 500; color: var(--muted); border-radius: 40px; transition: color .3s; }
+.region button.on { color: var(--gold-text); }
+.region::before { content: ""; position: absolute; top: 3px; bottom: 3px; left: 3px; width: 42px; border-radius: 40px; background: var(--gold); transition: transform .35s cubic-bezier(.3, 1.4, .5, 1); }
+.region[data-region="PK"]::before { transform: translateX(100%); }
+
+/* Small messages that slide in at the bottom */
+.toasts { position: fixed; left: 50%; bottom: 96px; translate: -50% 0; z-index: 180; display: grid; gap: 8px; justify-items: center; pointer-events: none; width: max-content; max-width: calc(100vw - 32px); }
+.toast { background: var(--text); color: var(--bg); padding: 12px 20px; border-radius: 40px; font-size: .9rem; display: flex; align-items: center; gap: 10px; box-shadow: var(--shadow); animation: pop .4s both; transition: opacity .4s, transform .4s; }
+.toast i { color: var(--gold); }
+.toast.out { opacity: 0; transform: translateY(12px); }
+
+/* Bar at the bottom of the screen on phones (hidden on computers) */
+.mobile-bar { display: none; }
+
+/* Form fields used on checkout and in the admin panel */
+.f { display: grid; gap: 6px; align-content: start; }
+.f > span { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.f input, .f textarea, .f select { width: 100%; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); color: var(--text); font: inherit; outline: 0; border-radius: 2px; transition: border-color .25s, box-shadow .25s; }
+.f textarea { resize: vertical; min-height: 84px; }
+.f input:focus, .f textarea:focus, .f select:focus { border-color: var(--gold); box-shadow: 0 0 0 4px var(--glow); }
+.f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.nav a { white-space: nowrap; }
+@media (max-width: 1180px) {
+  .nav { gap: 18px; }
+  .nav a { font-size: .72rem; letter-spacing: .1em; }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 900px) {
+  .menu-btn { display: grid; }
+  .nav { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: 8px 20px 16px; display: none; }
+  .nav.open { display: flex; animation: rise .35s both; }
+  .nav a { padding: 13px 0; border-bottom: 1px solid var(--line); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 560px) {
+  .logo { font-size: 2.1rem; }
+  .header-row { gap: 6px; min-height: 64px; }
+  .header-actions { gap: 2px; }
+  .header-actions .hide-m { display: none; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .f-row { grid-template-columns: 1fr; }
+  .icon-btn { width: 38px; height: 38px; }
+  .region button, .region::before { width: 36px; }
+  .announce { font-size: .72rem; }
+  .mobile-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; display: grid; grid-template-columns: repeat(4, 1fr); background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(14px); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+  .mobile-bar a, .mobile-bar button { position: relative; display: grid; justify-items: center; gap: 3px; padding: 10px 0 8px; font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .mobile-bar i { font-size: 1.1rem; color: var(--text); }
+  .mobile-bar .cart-count { top: 4px; right: calc(50% - 24px); }
+  body { padding-bottom: 62px; }
+  .wa-float { bottom: 78px; right: 14px; width: 52px; height: 52px; font-size: 1.7rem; }
+  .float-links { right: 20px; bottom: 142px; gap: 8px; }
+  .fl-item { width: 40px; height: 40px; }
+  .fl-face { font-size: 1rem; }
+  .toasts { bottom: 140px; }
+}
+
+/* People who turn off animations on their device get a calm page */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .rise, .js .reveal, .split span { opacity: 1 !important; transform: none !important; }
+  .loader { display: none; }
+}

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Intime Watches — Your Time, Your Story</title>
+  <meta name="description" content="Intime — Seiko and Rado automatic watches. Order online, on WhatsApp or on eBay. Delivery in the UK and Pakistan.">
+  <meta name="theme-color" content="#0a0a0a">
+
+  <!-- Set the saved theme before the page paints (stops a white/black flash) -->
+  <script>
+    document.documentElement.classList.add('js');
+    // The shop is always black (no light theme)
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/home.css">
+  <link rel="stylesheet" href="../css/shop.css">
+  <link rel="stylesheet" href="../css/motion.css">
+</head>
+<body>
+
+  <!-- Opening screen -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <div class="loader-ring"></div>
+      <span class="logo">Intime</span>
+      <small>YOUR TIME, YOUR STORY</small>
+    </div>
+  </div>
+
+  <!-- Gold line at the very top that grows as you scroll -->
+  <div class="progress" id="progress"></div>
+
+  <!-- Top announcement bar (text changes for UK / Pakistan) -->
+  <div class="announce" id="announce">&nbsp;</div>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container header-row">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+
+      <a href="#top" class="logo-mark" aria-label="Intime home"><img src="../assets/logo/intime-clock-logo.jpg" alt="Intime — Your Time, Your Story"></a>
+
+      <nav class="nav" id="nav">
+        <a href="#top">Home</a>
+        <a href="#categories">Collections</a>
+        <a href="#shop">Shop</a>
+        <a href="#pay">How to pay</a>
+        <a href="#story">Our Story</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- UK / Pakistan: changes prices, delivery and payment options -->
+        <div class="region" id="regionSwitch" data-region="UK" role="group" aria-label="Choose your country">
+          <button type="button" data-region="UK" title="United Kingdom — prices in pounds">UK</button>
+          <button type="button" data-region="PK" title="Pakistan — prices in rupees">PK</button>
+        </div>
+        <a class="icon-btn hide-m" href="login.html" aria-label="My account"><i class="fa-regular fa-user"></i></a>
+        <button class="icon-btn cart-btn hide-m" data-open-cart aria-label="Open cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-count" data-cart-count>0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ================= HERO: big sliding banner (slides are filled in by shop.js) ================= -->
+    <section class="hero" id="hero" aria-roledescription="carousel" aria-label="Featured watches">
+      <!-- The banner shows only pictures; this heading is still there for screen readers and Google -->
+      <h1 class="sr-only">Intime Watches — Your Time, Your Story</h1>
+      <div class="slides" id="slides"></div>
+      <!-- Slow gold dust over the banner (drawn by home.js) -->
+      <canvas class="hero-dust" id="heroDust" aria-hidden="true"></canvas>
+      <!-- Large faint animated logo behind the hero (decoration only).
+           Clock + INTIME only, drawn as SVG so the hands can move. Animations: css/motion.css, ticks: js/logo-clock.js -->
+      <div class="hero-watermark" aria-hidden="true">
+        <svg class="logo-clock" viewBox="0 0 400 430" focusable="false">
+          <g id="logoTicks"></g>
+          <!-- Hour, minute and second hands: each one turns into place when the page opens, the second hand keeps going -->
+          <g class="lc-set" style="--a:305deg"><line class="lc-hand lc-hour" x1="200" y1="200" x2="200" y2="122"/></g>
+          <g class="lc-set" style="--a:60deg"><line class="lc-hand lc-minute" x1="200" y1="200" x2="200" y2="78"/></g>
+          <g class="lc-set" style="--a:0deg"><g class="lc-second"><line class="lc-hand lc-sec" x1="200" y1="222" x2="200" y2="48"/></g></g>
+          <circle class="lc-centre" cx="200" cy="200" r="7"/>
+          <text class="lc-word" x="200" y="402" text-anchor="middle">INTIME</text>
+        </svg>
+      </div>
+      <div class="container slide-bar">
+        <div class="slide-dots" id="slideDots"></div>
+        <div class="slide-arrows">
+          <button type="button" class="round-btn" id="slidePrev" aria-label="Previous slide"><i class="fa-solid fa-arrow-left"></i></button>
+          <button type="button" class="round-btn" id="slideNext" aria-label="Next slide"><i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Round "shop by" circles (filled in by shop.js) ================= -->
+    <nav class="circles-wrap" aria-label="Shop by">
+      <div class="container circles" id="circles"></div>
+    </nav>
+
+    <!-- ================= Moving text strip ================= -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Your Time, Your Story</span><i class="fa-solid fa-diamond"></i>
+        <span>Seiko · Rado</span><i class="fa-solid fa-diamond"></i>
+        <span>Automatic Watches</span><i class="fa-solid fa-diamond"></i>
+        <span>Order on WhatsApp</span><i class="fa-solid fa-diamond"></i>
+        <span>Your Time, Your Story</span><i class="fa-solid fa-diamond"></i>
+        <span>Seiko · Rado</span><i class="fa-solid fa-diamond"></i>
+        <span>Automatic Watches</span><i class="fa-solid fa-diamond"></i>
+        <span>Order on WhatsApp</span><i class="fa-solid fa-diamond"></i>
+      </div>
+    </div>
+
+    <!-- ================= Numbers that count up ================= -->
+    <section class="stats">
+      <div class="container stats-grid" id="stats"></div>
+    </section>
+
+    <!-- ================= Collections (filled in by shop.js) ================= -->
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="row-head reveal">
+          <div>
+            <p class="eyebrow">Find your style</p>
+            <h2>Shop by Brand &amp; Style</h2>
+          </div>
+          <div class="row-nav">
+            <span class="row-count" id="catCount"></span>
+            <button type="button" class="round-btn" id="catPrev" aria-label="Previous collections"><i class="fa-solid fa-arrow-left"></i></button>
+            <button type="button" class="round-btn" id="catNext" aria-label="Next collections"><i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </div>
+        <div class="cat-grid" id="catGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= Shop ================= -->
+    <section class="section alt" id="shop">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Real photos · click a watch to see them all</p>
+          <h2>Our Watches</h2>
+        </div>
+
+        <!-- All Watches / On Sale / one tab for each brand (filled in by shop.js) -->
+        <div class="tabs reveal" id="shopTabs" role="tablist" aria-label="Choose which watches to show"></div>
+
+        <div class="filters reveal" id="filters">
+          <div class="filter-top">
+            <label class="search"><i class="fa-solid fa-magnifying-glass"></i>
+              <input type="search" id="searchInput" placeholder="Search a watch, brand or colour…" aria-label="Search watches">
+            </label>
+            <select class="sort" id="sortSelect" aria-label="Sort watches">
+              <option value="featured">Featured</option>
+              <option value="low">Price: low to high</option>
+              <option value="high">Price: high to low</option>
+              <option value="name">Name A–Z</option>
+            </select>
+          </div>
+          <button class="filter-toggle" id="filterToggle" type="button"><i class="fa-solid fa-sliders"></i> Filters</button>
+          <div class="filter-groups">
+            <div class="filter-group"><span>Watch type</span><div class="chips" id="typeChips"></div></div>
+            <div class="filter-group"><span>Strap</span><div class="chips" id="strapChips"></div></div>
+            <div class="filter-group price-filter">
+              <span>Price up to <output id="priceOut"></output></span>
+              <input type="range" id="priceRange" min="0" max="100" value="100" aria-label="Maximum price">
+            </div>
+          </div>
+          <div class="filter-foot">
+            <span id="resultCount"></span>
+            <button class="clear-btn" id="clearFilters" type="button" hidden>Clear filters <i class="fa-solid fa-xmark"></i></button>
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= Two big brand tiles (filled in by shop.js) ================= -->
+    <section class="promo" id="promoGrid" aria-label="Our brands"></section>
+
+    <!-- ================= Spotlight (filled in by shop.js) ================= -->
+    <section class="section" id="spotlight">
+      <div class="container spot" id="spot"></div>
+    </section>
+
+    <!-- ================= Sale banner with countdown ================= -->
+    <section class="banner">
+      <div class="banner-ring"></div>
+      <div class="banner-ring ring-2"></div>
+      <div class="container banner-inner reveal">
+        <p class="eyebrow">Limited time</p>
+        <h2>The Signature Edit</h2>
+        <p>Selected pieces at a lower price — look for the gold % badge.</p>
+        <div class="countdown" id="countdown">
+          <div><strong id="cdDays">00</strong><span>Days</span></div>
+          <div><strong id="cdHours">00</strong><span>Hours</span></div>
+          <div><strong id="cdMins">00</strong><span>Minutes</span></div>
+          <div><strong id="cdSecs">00</strong><span>Seconds</span></div>
+        </div>
+        <button class="btn btn-gold" id="saleBtn" type="button">Shop the Edit <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </section>
+
+    <!-- ================= How to pay (changes for UK / Pakistan) ================= -->
+    <section class="section alt" id="pay">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Simple and safe</p>
+          <h2>How to pay</h2>
+          <p class="lead" id="payLead"></p>
+        </div>
+        <div class="pay-grid" id="payGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= Our story ================= -->
+    <section class="section" id="story">
+      <div class="container story-grid">
+        <div class="story-art reveal">
+          <img src="../assets/logo/intime-clock-logo.jpg" alt="Intime — Your Time, Your Story" loading="lazy">
+        </div>
+        <div class="story-text reveal" style="--d:.15s">
+          <p class="eyebrow">Our story</p>
+          <h2>Every watch tells<br><em>a story</em></h2>
+          <p class="lead">Intime was made for people who believe time is personal. Each piece is picked to feel right on your wrist — at work, at a wedding, or on an ordinary day worth remembering.</p>
+          <ul class="story-list">
+            <li><i class="fa-solid fa-camera"></i><div><strong>Real photos</strong><span>Every watch is photographed by us, front and back</span></div></li>
+            <li><i class="fa-solid fa-truck-fast"></i><div><strong>Delivery to your door</strong><span id="storyDelivery">Across the UK</span></div></li>
+            <li><i class="fa-brands fa-whatsapp"></i><div><strong>Real people, quick replies</strong><span>Ask anything and order on WhatsApp</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Contact (filled in by home.js from the admin settings) ================= -->
+    <section class="section alt follow" id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Stay connected</p>
+          <h2>Contact Intime</h2>
+          <p class="lead">Message, call or email us — and follow us to see new watches first.</p>
+        </div>
+        <div class="social-big" id="contactCards"></div>
+      </div>
+    </section>
+
+    <!-- ================= Delivery, support, payment (filled in by home.js, changes for UK / Pakistan) ================= -->
+    <section class="perks">
+      <div class="container perks-grid" id="perks"></div>
+    </section>
+  </main>
+
+  <!-- ================= Footer ================= -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="#top" class="logo-mark"><img src="../assets/logo/intime-clock-logo.jpg" alt="Intime — Your Time, Your Story"></a>
+        <p class="tagline">YOUR TIME, YOUR STORY</p>
+        <div class="social-row" id="socialRow"></div>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="#top">Home</a>
+        <a href="#categories">Collections</a>
+        <a href="#shop">Shop</a>
+        <a href="#pay">How to pay</a>
+        <a href="#story">Our Story</a>
+      </div>
+      <div>
+        <h4>Account</h4>
+        <a href="login.html">Log in</a>
+        <a href="signup.html">Create account</a>
+        <a href="#" data-open-cart>My cart</a>
+      </div>
+      <div>
+        <h4>Get in touch</h4>
+        <p id="footContact">Order or ask a question on WhatsApp — we reply quickly.</p>
+        <a class="btn btn-gold small" data-wa href="#" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Chat with us</a>
+      </div>
+    </div>
+    <div class="container copyright">© <span id="year"></span> Intime. All rights reserved.</div>
+  </footer>
+
+  <!-- TikTok, Facebook, Instagram, Call and Email in a column above the WhatsApp button (filled in by home.js) -->
+  <nav class="float-links" id="floatLinks" aria-label="Social media and contact" hidden></nav>
+
+  <!-- Floating WhatsApp button -->
+  <a class="wa-float" data-wa href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- Bar at the bottom of the screen on phones -->
+  <nav class="mobile-bar" aria-label="Quick menu">
+    <a href="#top"><i class="fa-solid fa-house"></i>Home</a>
+    <a href="#shop"><i class="fa-solid fa-clock"></i>Shop</a>
+    <button type="button" data-open-cart><i class="fa-solid fa-bag-shopping"></i>Cart<span class="cart-count" data-cart-count>0</span></button>
+    <a href="login.html"><i class="fa-regular fa-user"></i>Account</a>
+  </nav>
+
+  <!-- ================= Pop-ups (filled in by shop.js) ================= -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- A watch with all its photos -->
+  <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-label="Watch details">
+    <button class="x-btn" type="button" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <div id="productModalBody"></div>
+  </div>
+
+  <!-- One photo, full screen -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo">
+    <button class="x-btn" type="button" id="lightboxClose" aria-label="Close photo"><i class="fa-solid fa-xmark"></i></button>
+    <button class="g-arrow prev" type="button" id="lightboxPrev" aria-label="Previous photo"><i class="fa-solid fa-chevron-left"></i></button>
+    <img id="lightboxImg" src="" alt="">
+    <button class="g-arrow next" type="button" id="lightboxNext" aria-label="Next photo"><i class="fa-solid fa-chevron-right"></i></button>
+  </div>
+
+  <!-- Cart -->
+  <aside class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Your cart">
+    <div class="drawer-head">
+      <h3>Your cart</h3>
+      <button class="x-btn" type="button" data-close aria-label="Close cart"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="drawer-body" id="cartBody"></div>
+    <div class="drawer-foot" id="cartFoot"></div>
+  </aside>
+
+  <!-- Checkout -->
+  <div class="modal checkout" id="checkoutModal" role="dialog" aria-modal="true" aria-label="Checkout">
+    <button class="x-btn" type="button" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <div id="checkoutBody"></div>
+  </div>
+
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+  <script src="../js/transitions.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/home.js"></script>
+  <script src="../js/logo-clock.js"></script>
+  <script src="../js/shop.js"></script>
+</body>
+</html>

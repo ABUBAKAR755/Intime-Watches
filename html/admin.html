@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin — Intime Watches</title>
+  <link rel="icon" type="image/jpeg" href="../assets/logo/intime-clock-logo.jpg">
+
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      var saved = localStorage.getItem('intime-theme');
+      if (saved) document.documentElement.setAttribute('data-theme', saved);
+    } catch (e) {}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-page">
+
+  <!-- ================= Log in / first-time set up ================= -->
+  <div class="gate" id="gate" hidden>
+    <form class="gate-box" id="gateForm" novalidate>
+      <img class="logo-mark" src="../assets/logo/intime-clock-logo.jpg" alt="Intime — Your Time, Your Story">
+      <p class="eyebrow">Admin panel</p>
+      <h1 id="gateTitle">Log in</h1>
+      <p class="gate-sub" id="gateSub"></p>
+      <label class="f"><span id="gateLabel">Password</span>
+        <input type="password" name="password" id="gatePassword" autocomplete="current-password" required minlength="8" maxlength="200">
+      </label>
+      <label class="f" id="gateConfirmWrap" hidden><span>Type it again</span>
+        <input type="password" name="confirm" id="gateConfirm" autocomplete="new-password" maxlength="200">
+      </label>
+      <p class="co-error" id="gateError" role="alert"></p>
+      <button type="submit" class="btn btn-gold" id="gateBtn">Log in <i class="fa-solid fa-arrow-right"></i></button>
+      <a class="back-link" href="index.html"><i class="fa-solid fa-arrow-left"></i> Back to shop</a>
+    </form>
+  </div>
+
+  <!-- ================= The panel ================= -->
+  <div class="admin" id="admin" hidden>
+    <aside class="side">
+      <a href="index.html" class="logo-mark" title="Open the shop"><img src="../assets/logo/intime-clock-logo.jpg" alt="Intime — Your Time, Your Story"></a>
+      <small class="side-tag">ADMIN PANEL</small>
+      <nav class="side-nav" id="sideNav">
+        <button type="button" class="on" data-tab="dashboard"><i class="fa-solid fa-chart-line"></i><span>Dashboard</span></button>
+        <button type="button" data-tab="orders"><i class="fa-solid fa-receipt"></i><span>Orders</span><b class="pill" id="newPill" hidden>0</b></button>
+        <button type="button" data-tab="products"><i class="fa-solid fa-clock"></i><span>Watches</span></button>
+        <button type="button" data-tab="settings"><i class="fa-solid fa-gear"></i><span>Settings</span></button>
+      </nav>
+      <div class="side-foot">
+        <button type="button" id="themeBtn" aria-label="Switch between light and dark theme"><i class="fa-solid fa-sun"></i><span>Theme</span></button>
+        <a href="index.html" target="_blank" rel="noopener"><i class="fa-solid fa-store"></i><span>View shop</span></a>
+        <button type="button" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i><span>Log out</span></button>
+      </div>
+    </aside>
+
+    <main class="main">
+
+      <!-- ---------- Dashboard ---------- -->
+      <section class="tab on" id="tab-dashboard">
+        <header class="main-head">
+          <div><p class="eyebrow">Overview</p><h1>Dashboard</h1></div>
+          <span class="live"><i></i> Checks for new orders every 20 seconds</span>
+        </header>
+        <div class="cards" id="statCards"></div>
+        <div class="two">
+          <div class="panel">
+            <h3>Orders in the last 7 days</h3>
+            <div class="bars" id="bars"></div>
+          </div>
+          <div class="panel">
+            <h3>Low stock</h3>
+            <div id="lowStock"></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>Latest orders</h3><button type="button" class="link-btn" data-go="orders">See all <i class="fa-solid fa-arrow-right"></i></button></div>
+          <div class="table-wrap"><table class="table" id="latestTable"></table></div>
+        </div>
+      </section>
+
+      <!-- ---------- Orders ---------- -->
+      <section class="tab" id="tab-orders">
+        <header class="main-head">
+          <div><p class="eyebrow">Every order from the website</p><h1>Orders</h1></div>
+          <button type="button" class="btn btn-line small" id="exportBtn"><i class="fa-solid fa-file-arrow-down"></i> Download list (CSV)</button>
+        </header>
+        <div class="toolbar">
+          <label class="search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="orderSearch" placeholder="Search order number, name, phone, city…" aria-label="Search orders"></label>
+          <select id="orderRegion" aria-label="Country"><option value="">UK + Pakistan</option><option value="UK">UK only</option><option value="PK">Pakistan only</option></select>
+        </div>
+        <div class="chips" id="statusChips"></div>
+        <div class="panel"><div class="table-wrap"><table class="table" id="orderTable"></table></div></div>
+      </section>
+
+      <!-- ---------- Watches ---------- -->
+      <section class="tab" id="tab-products">
+        <header class="main-head">
+          <div><p class="eyebrow">Prices for London and Pakistan are separate</p><h1>Watches</h1></div>
+        </header>
+        <div class="p-grid" id="productCards"></div>
+      </section>
+
+      <!-- ---------- Settings ---------- -->
+      <section class="tab" id="tab-settings">
+        <header class="main-head">
+          <div><p class="eyebrow">Shown on the website</p><h1>Settings</h1></div>
+        </header>
+        <!-- Pictures for the big banner at the top of the shop (admin.js) -->
+        <div class="panel" id="bannerPanel">
+          <div class="b-head">
+            <div>
+              <h3>Main banner pictures <small id="bannerCount"></small></h3>
+              <p>These pictures fill the big banner at the top of the shop and change one after another, in this order. Wide pictures look best. With no pictures, the shop makes its own banner from your watch photos.</p>
+            </div>
+            <button type="button" class="btn btn-gold" id="bannerAdd"><i class="fa-solid fa-plus"></i> Add pictures</button>
+            <input type="file" id="bannerFile" accept="image/jpeg,image/png,image/webp" multiple hidden>
+          </div>
+          <p class="b-status" id="bannerStatus" role="status"></p>
+          <div class="b-grid" id="bannerGrid"></div>
+        </div>
+
+        <form class="panel form-grid" id="settingsForm" novalidate>
+          <h3 class="full">Contact</h3>
+          <label class="f"><span>WhatsApp number (with country code, digits only)</span><input name="whatsapp" inputmode="numeric" placeholder="447123456789"></label>
+          <label class="f"><span>Email</span><input name="email" type="email" placeholder="hello@intime.london"></label>
+          <label class="f"><span>Phone shown in the UK</span><input name="phoneUK" placeholder="+44 7123 456789"></label>
+          <label class="f"><span>Phone shown in Pakistan</span><input name="phonePK" placeholder="+92 300 1234567"></label>
+
+          <h3 class="full">Accounts and links</h3>
+          <label class="f"><span>PayPal link (https://paypal.me/…)</span><input name="paypal" type="url" placeholder="https://paypal.me/yourname"></label>
+          <label class="f"><span>eBay shop link</span><input name="ebay" type="url" placeholder="https://www.ebay.co.uk/usr/yourshop"></label>
+          <label class="f"><span>TikTok link</span><input name="tiktok" type="url" placeholder="https://www.tiktok.com/@…"></label>
+          <label class="f"><span>Facebook link</span><input name="facebook" type="url" placeholder="https://www.facebook.com/…"></label>
+          <label class="f"><span>Instagram link</span><input name="instagram" type="url" placeholder="https://www.instagram.com/…"></label>
+
+          <h3 class="full">Bank transfer details <small>(shown to customers who choose bank transfer)</small></h3>
+          <label class="f"><span>UK bank account</span><textarea name="bankUK" rows="4" placeholder="Account name&#10;Bank name&#10;Sort code&#10;Account number"></textarea></label>
+          <label class="f"><span>Pakistan bank account</span><textarea name="bankPK" rows="4" placeholder="Account title&#10;Bank name&#10;IBAN / account number"></textarea></label>
+
+          <h3 class="full">Website text and delivery</h3>
+          <label class="f"><span>Top bar text — UK</span><input name="announceUK" maxlength="160"></label>
+          <label class="f"><span>Top bar text — Pakistan</span><input name="announcePK" maxlength="160"></label>
+          <label class="f"><span>Delivery charge — UK (£, 0 = free)</span><input name="deliveryUK" type="number" min="0" step="0.01"></label>
+          <label class="f"><span>Delivery charge — Pakistan (Rs, 0 = free)</span><input name="deliveryPK" type="number" min="0" step="1"></label>
+          <label class="f"><span>Sale countdown ends on</span><input name="saleEnd" type="datetime-local"></label>
+          <div class="full form-foot"><button type="submit" class="btn btn-gold">Save settings</button></div>
+        </form>
+
+        <form class="panel form-grid" id="passwordForm" novalidate>
+          <h3 class="full">Change admin password</h3>
+          <label class="f"><span>Current password</span><input name="old" type="password" autocomplete="current-password" required></label>
+          <label class="f"><span>New password (at least 8 characters)</span><input name="new" type="password" autocomplete="new-password" required minlength="8"></label>
+          <div class="full form-foot"><button type="submit" class="btn btn-line">Change password</button></div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Side sheet: one order, or one watch being edited -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Details">
+    <div class="sheet-head"><h3 id="sheetTitle"></h3><button class="x-btn" type="button" id="sheetClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </aside>
+
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+  <script src="../js/admin.js"></script>
+</body>
+</html>

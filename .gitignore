@@ -1,0 +1,9 @@
+# Live database: admin password, customer orders and sessions. Never upload.
+data/*.db
+data/*.db-*
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini
+.env

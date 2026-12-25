@@ -1,0 +1,303 @@
+/* ---------- Hero: big sliding banner ---------- */
+.hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+.hero-dust { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* All slides lie on top of each other; only the one with "on" is seen */
+.slides { display: grid; }
+.slide { grid-area: 1 / 1; position: relative; overflow: hidden; visibility: hidden; z-index: 0; transition: visibility 0s 1.2s; }
+/* A new slide opens as a growing circle, like a watch face, over the old one */
+.slide.on { visibility: visible; z-index: 1; transition: none; animation: sv-reveal 1.2s cubic-bezier(.7, 0, .2, 1) both; }
+@keyframes sv-reveal { from { clip-path: circle(0% at 74% 50%); } to { clip-path: circle(150% at 74% 50%); } }
+
+/* Slides the shop makes itself: big word on the left, the whole watch on the right */
+.slide.made { --sv-bg: #050505; --sv-ink: #f4f1ea; background: radial-gradient(ellipse at 74% 55%, #1c160d 0%, #0a0a0a 45%, #050505 100%); color: var(--sv-ink); height: clamp(460px, 41vw, 620px); }
+/* Slowly turning gold light beams behind everything */
+.sv-beams { position: absolute; left: 74%; top: 50%; width: 1600px; height: 1600px; margin: -800px 0 0 -800px; pointer-events: none; background: repeating-conic-gradient(from 0deg, rgba(201, 164, 103, .13) 0deg 4deg, transparent 4deg 18deg); -webkit-mask: radial-gradient(circle, #000 0%, transparent 55%); mask: radial-gradient(circle, #000 0%, transparent 55%); animation: spin 70s linear infinite; }
+/* A gold spotlight that breathes, and drifts with the mouse */
+.sv-spot { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(520px circle at calc(74% + var(--ry, 0) * 6px) calc(50% - var(--rx, 0) * 6px), rgba(201, 164, 103, .28), transparent 70%); animation: sv-glow 5s ease-in-out infinite alternate; }
+.sv-grid { position: relative; height: 100%; display: grid; grid-template-columns: 1fr auto; grid-template-rows: minmax(0, 1fr); align-items: center; gap: 30px; }
+.sv-text { position: relative; z-index: 1; padding-bottom: 40px; }
+.sv-big { font-family: "Cormorant Garamond", serif; font-weight: 500; font-size: clamp(5rem, 13vw, 11rem); line-height: .9; letter-spacing: -.01em; }
+.sv-big span { display: inline-block; background: linear-gradient(100deg, #f4f1ea 0%, #f4f1ea 38%, #f1d9a0 46%, #c9a467 50%, #f1d9a0 54%, #f4f1ea 62%, #f4f1ea 100%); background-size: 300% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sv-small { margin: 14px 0 34px 6px; font-size: clamp(1rem, 2vw, 1.6rem); letter-spacing: .26em; text-transform: uppercase; font-weight: 300; }
+/* A gold line grows above the small text */
+.sv-small::before { content: ""; display: block; width: 70px; height: 2px; margin-bottom: 16px; background: linear-gradient(90deg, #c9a467, #f1d9a0); }
+.sv-small b { font-weight: 600; }
+.sv-btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 12px; margin-left: 6px; padding: 15px 34px; background: linear-gradient(135deg, #f1d9a0, #c9a467 55%, #a8843f); color: #0a0a0a; font-size: .78rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; transition: transform .3s, box-shadow .3s; }
+.sv-btn i { transition: transform .3s; }
+.sv-btn:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(0, 0, 0, .3); }
+.sv-btn:hover i { transform: translateX(6px); }
+/* A light shimmer runs across the button now and then */
+.sv-btn::after { content: ""; position: absolute; top: 0; left: -80%; width: 45%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .7), transparent); transform: skewX(-20deg); animation: sv-sweep 3.6s ease-in-out 2s infinite; }
+@keyframes sv-sweep { 0%, 70% { left: -80%; } 100% { left: 140%; } }
+
+/* The whole watch, leaning towards the mouse */
+.sv-photo { position: relative; align-self: stretch; min-height: 0; cursor: zoom-in; transform: perspective(1000px) rotateY(calc(var(--ry, 0) * 1deg)) rotateX(calc(var(--rx, 0) * 1deg)); transition: transform .5s ease-out; }
+/* It floats up and down gently */
+.sv-stage { position: relative; z-index: 1; display: block; height: 100%; animation: sv-float 6s ease-in-out infinite; }
+@keyframes sv-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+.sv-photo img { height: 100%; width: auto; max-width: none; -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 58%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 58%, transparent 100%); }
+/* Scroll: the watch turns slowly as you scroll down past the banner (--turn is set by home.js).
+   Uses the separate "rotate" property so it does not clash with the entrance animation. */
+.sv-photo img { rotate: var(--turn, 0deg); transition: rotate .2s linear; }
+/* A shine sweeps across the watch */
+.sv-shine { position: absolute; inset: 0; overflow: hidden; pointer-events: none; -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 58%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 58%, transparent 100%); }
+.sv-shine::after { content: ""; position: absolute; top: -10%; left: -60%; width: 35%; height: 120%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .35), transparent); transform: skewX(-18deg); animation: sv-sweep 5s ease-in-out 2.4s infinite; }
+/* Soft gold glow behind, breathing */
+.sv-halo { position: absolute; left: 50%; top: 50%; width: 120%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, rgba(241, 217, 160, .42), rgba(201, 164, 103, .12) 45%, transparent 66%); animation: sv-glow 4s ease-in-out infinite alternate; pointer-events: none; }
+@keyframes sv-glow { from { transform: scale(.88); opacity: .7; } to { transform: scale(1.08); opacity: 1; } }
+/* A ring of clock ticks, turning slowly, with a gold dashed ring turning the other way */
+.sv-ring { position: absolute; left: 50%; top: 50%; width: 150%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; pointer-events: none; background: repeating-conic-gradient(from 0deg, #c9a467 0 .7deg, transparent .7deg 6deg); -webkit-mask: radial-gradient(circle, transparent 63%, #000 64%, #000 67%, transparent 68%); mask: radial-gradient(circle, transparent 63%, #000 64%, #000 67%, transparent 68%); opacity: .6; animation: spin 80s linear infinite; }
+.sv-ring::after { content: ""; position: absolute; inset: 9%; border-radius: 50%; border: 2px dashed rgba(201, 164, 103, .55); -webkit-mask: none; animation: spin-back 40s linear infinite; }
+/* Floating card with the name and price */
+.sv-chip { position: absolute; z-index: 2; left: -54px; bottom: 16%; display: flex; flex-direction: column; gap: 1px; padding: 12px 18px 12px 16px; text-align: left; color: var(--sv-ink); background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .28); border-left: 3px solid #c9a467; backdrop-filter: blur(12px); box-shadow: 0 16px 34px rgba(0, 0, 0, .28); animation: sv-float 5s ease-in-out 1.8s infinite reverse; }
+.sv-chip small { font-size: .6rem; letter-spacing: .24em; text-transform: uppercase; opacity: .75; }
+.sv-chip b { font-family: "Cormorant Garamond", serif; font-size: 1.3rem; font-weight: 600; line-height: 1.15; }
+.sv-chip em { font-style: normal; font-weight: 500; color: #e2c283; }
+.sv-chip del { opacity: .6; font-size: .8em; margin-left: 4px; }
+
+/* Each time a slide opens */
+.slide.made.on .sv-big span { animation: sv-letter .9s cubic-bezier(.2, .8, .2, 1) both, sv-gold 4.5s ease-in-out infinite; animation-delay: calc(var(--l) * 80ms + .35s), calc(var(--l) * 120ms + 1.6s); }
+@keyframes sv-gold { 0%, 55% { background-position: 100% 0; } 100% { background-position: 0 0; } }
+@keyframes sv-letter { from { opacity: 0; transform: translateY(55%) rotate(10deg); filter: blur(12px); } to { opacity: 1; transform: none; filter: none; } }
+.slide.made.on .sv-small { animation: sv-spread 1.3s cubic-bezier(.2, .7, .2, 1) .6s both; }
+@keyframes sv-spread { from { opacity: 0; letter-spacing: .8em; } }
+.slide.made.on .sv-small::before { animation: sv-line 1s cubic-bezier(.2, .7, .2, 1) .5s both; }
+@keyframes sv-line { from { width: 0; } }
+.slide.made.on .sv-btn { animation: rise .8s cubic-bezier(.2, .7, .2, 1) .9s both, sv-pulse 2.6s ease-out 2s infinite; }
+@keyframes sv-pulse { 0% { box-shadow: 0 0 0 0 rgba(201, 164, 103, .6); } 100% { box-shadow: 0 0 0 16px transparent; } }
+.slide.made.on .sv-photo img { animation: sv-in 1.3s cubic-bezier(.2, .7, .2, 1) .2s both; }
+@keyframes sv-in { from { opacity: 0; transform: translateX(90px) scale(1.08) rotate(4deg); } }
+.slide.made.on .sv-ring { animation: sv-ring-in 1.4s cubic-bezier(.2, .7, .2, 1) .3s both, spin 80s linear 1.7s infinite; }
+@keyframes sv-ring-in { from { opacity: 0; transform: scale(.6) rotate(-120deg); } to { opacity: .6; } }
+.slide.made.on .sv-chip { animation: sv-chip-in .8s cubic-bezier(.3, 1.4, .5, 1) 1.1s both, sv-float 5s ease-in-out 1.9s infinite reverse; }
+@keyframes sv-chip-in { from { opacity: 0; transform: translateX(-30px) scale(.8); } }
+
+/* Pictures uploaded in the admin panel: full width, at their own shape, never cut */
+.slide.up .up-link { display: block; }
+.slide.up img { width: 100%; height: auto; }
+.hero-buttons { display: flex; flex-wrap: wrap; gap: 14px; }
+
+/* Arrows on the left and small pill dots on the right, at the bottom of the banner */
+.slide-bar { position: absolute; z-index: 2; left: 0; right: 0; bottom: 28px; display: flex; flex-direction: row-reverse; align-items: center; justify-content: space-between; gap: 20px; }
+.slide-dots { display: flex; align-items: center; gap: 8px; }
+.slide-dot { padding: 8px 0; }
+.slide-dot i { position: relative; display: block; width: 9px; height: 9px; border-radius: 9px; background: rgba(255, 255, 255, .5); box-shadow: 0 0 0 1px rgba(0, 0, 0, .12); overflow: hidden; transition: width .45s cubic-bezier(.2, .7, .2, 1), background .3s; }
+.slide-dot.on i { width: 30px; background: rgba(255, 255, 255, .45); }
+/* The pill fills up while the slide is waiting to change */
+.slide-dot.on i::after { content: ""; position: absolute; inset: 0; background: #fff; transform-origin: left; animation: fill 6s linear forwards; }
+.hero:hover .slide-dot.on i::after { animation-play-state: paused; }
+@keyframes fill { from { transform: scaleX(0); } to { transform: none; } }
+.hero .round-btn { width: 40px; height: 40px; background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .55); color: #fff; }
+.slide-arrows, .row-nav { display: flex; align-items: center; gap: 10px; }
+.slide-dots[hidden], .slide-arrows[hidden] { display: none; }
+/* Keep the dots clear of the round social buttons on the right */
+@media (min-width: 561px) and (max-width: 1340px) { .slide-dots { margin-right: 60px; } }
+.round-btn { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); background: color-mix(in srgb, var(--card) 70%, transparent); backdrop-filter: blur(6px); transition: .3s; }
+.round-btn:hover:not(:disabled) { background: var(--gold); border-color: var(--gold); color: var(--gold-text); }
+.round-btn:disabled { opacity: .35; cursor: default; }
+
+/* ---------- Round "shop by" circles under the banner ---------- */
+.circles-wrap { border-bottom: 1px solid var(--line); }
+.circles { display: flex; justify-content: center; gap: 22px; padding-block: 26px; overflow-x: auto; scrollbar-width: none; }
+.circles::-webkit-scrollbar { display: none; }
+.circle { position: relative; flex: none; display: flex; flex-direction: column; align-items: center; gap: 10px; width: 92px; animation: rise .7s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i) * 60ms + .3s); }
+.c-round { position: relative; width: 84px; height: 84px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--bg-alt); border: 1px solid var(--line); box-shadow: 0 0 0 0 var(--gold); transition: box-shadow .35s, transform .35s; }
+.c-round img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+.circle:hover .c-round { box-shadow: 0 0 0 3px var(--gold); transform: translateY(-4px); }
+.circle:hover .c-round img { transform: scale(1.15); }
+/* A ring of gold ticks turns around the circle on hover */
+.circle::before { content: ""; position: absolute; z-index: 1; top: -8px; left: 50%; width: 100px; height: 100px; margin-left: -50px; border-radius: 50%; pointer-events: none; background: repeating-conic-gradient(#c9a467 0 2.5deg, transparent 2.5deg 12deg); -webkit-mask: radial-gradient(circle, transparent 65%, #000 66%); mask: radial-gradient(circle, transparent 65%, #000 66%); opacity: 0; transform: scale(.85); transition: opacity .3s, transform .4s; animation: spin 7s linear infinite; }
+.circle:hover::before { opacity: 1; transform: none; }
+.circle.sale .c-round { animation: sale-glow 2.4s ease-out infinite; }
+@keyframes sale-glow { 0% { box-shadow: 0 0 0 0 rgba(201, 164, 103, .65); } 100% { box-shadow: 0 0 0 12px rgba(201, 164, 103, 0); } }
+.c-name { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); text-align: center; line-height: 1.3; transition: color .3s; }
+.circle:hover .c-name { color: var(--text); }
+/* The sale circle is a dark badge */
+.circle.sale .c-round { background: #0a0a0a; color: #fff; border: 2px solid #c9a467; display: flex; flex-direction: column; justify-content: center; gap: 0; line-height: 1; }
+.circle.sale small { font-size: .58rem; letter-spacing: .2em; text-transform: uppercase; }
+.circle.sale b { font-family: "Cormorant Garamond", serif; font-size: 1.7rem; font-weight: 600; color: #f1d9a0; margin: 2px 0; }
+
+/* ---------- Gold that shines: words in gold in the headings ---------- */
+h2 em { background: linear-gradient(100deg, #c9a467 0%, #c9a467 40%, #fff3d1 50%, #c9a467 60%, #c9a467 100%); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sv-gold 5s ease-in-out infinite; }
+
+/* ---------- Moving strip ---------- */
+.marquee { overflow: hidden; border-block: 1px solid var(--line); background: var(--bg-alt); padding: 18px 0; }
+.marquee-track { display: flex; align-items: center; gap: 44px; width: max-content; animation: slide 30s linear infinite; }
+.marquee-track span { font-family: "Cormorant Garamond", serif; font-size: 1.5rem; font-style: italic; white-space: nowrap; background: linear-gradient(100deg, #f4f1ea 0%, #f4f1ea 40%, #f1d9a0 50%, #f4f1ea 60%, #f4f1ea 100%); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sv-gold 6s ease-in-out infinite; }
+.marquee-track i { animation: spin 6s linear infinite; }
+.marquee-track i { color: var(--gold); font-size: .6rem; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* ---------- Sections ---------- */
+.section { padding: 100px 0; position: relative; }
+.section.alt { background: var(--bg-alt); }
+.section-head { text-align: center; margin-bottom: 50px; display: flex; flex-direction: column; align-items: center; }
+.section-head .lead { margin-top: 12px; }
+.row-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 36px; }
+.row-count { font-family: "Cormorant Garamond", serif; font-size: 1.3rem; color: var(--muted); margin-right: 8px; font-variant-numeric: tabular-nums; }
+
+/* ---------- Sale banner (always dark, like the logo) ---------- */
+.banner { position: relative; overflow: hidden; background: radial-gradient(circle at 50% 50%, #2b2115 0%, #0a0a0a 70%); color: #f4f1ea; text-align: center; padding: 120px 0; }
+.banner-ring { position: absolute; top: 50%; left: 50%; width: 760px; height: 760px; margin: -380px 0 0 -380px; border-radius: 50%; border: 18px dashed rgba(201, 164, 103, .13); animation: spin 120s linear infinite; }
+.banner-ring.ring-2 { width: 520px; height: 520px; margin: -260px 0 0 -260px; border: 2px dotted rgba(244, 241, 234, .2); animation: spin-back 80s linear infinite; }
+.banner-inner { position: relative; display: flex; flex-direction: column; align-items: center; }
+.banner .eyebrow { color: #c9a467; }
+.banner .eyebrow::before, .banner .eyebrow::after { content: ""; width: 34px; height: 1px; background: #c9a467; }
+.banner h2 { font-size: clamp(2.4rem, 6vw, 4.4rem); }
+.banner p { color: #b8b2a6; margin: 12px 0 30px; }
+.banner .btn-gold { background: #c9a467; border-color: #c9a467; color: #0a0a0a; }
+.countdown { display: flex; gap: 14px; margin-bottom: 36px; }
+.countdown div { width: 88px; padding: 16px 0 12px; border: 1px solid rgba(201, 164, 103, .4); background: rgba(10, 10, 10, .55); backdrop-filter: blur(4px); }
+.countdown strong { display: block; font-family: "Cormorant Garamond", serif; font-size: 2.4rem; line-height: 1; color: #f1d9a0; font-variant-numeric: tabular-nums; }
+.countdown span { font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; color: #a39e93; }
+
+/* ---------- Story ---------- */
+.story-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 70px; align-items: center; }
+.story-art { position: relative; max-width: 440px; }
+.story-art::before { content: ""; position: absolute; inset: 22px -22px -22px 22px; border: 1px solid var(--gold); }
+.story-art img { position: relative; box-shadow: var(--shadow); }
+.story-text .lead { margin: 20px 0 30px; }
+.story-list { list-style: none; display: grid; gap: 14px; }
+.story-list li { display: flex; align-items: center; gap: 18px; padding: 16px 18px; border: 1px solid var(--line); background: var(--card); transition: .3s; }
+.story-list li:hover { border-color: var(--gold); transform: translateX(8px); }
+.story-list i { width: 46px; height: 46px; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: 1.1rem; color: var(--gold); border: 1px solid var(--gold); }
+.story-list strong { display: block; font-family: "Cormorant Garamond", serif; font-size: 1.25rem; line-height: 1.2; }
+.story-list span { color: var(--muted); font-size: .9rem; }
+
+/* ---------- Social ---------- */
+.social-big { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; max-width: 900px; margin: 0 auto; }
+.social-card { position: relative; overflow: hidden; background: var(--card); border: 1px solid var(--line); padding: 44px 18px; text-align: center; display: flex; flex-direction: column; gap: 4px; align-items: center; transition: border-color .4s, box-shadow .4s, color .4s, opacity .9s, transform .9s; }
+.social-card::before { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .4s; }
+.social-card > * { position: relative; }
+.social-card i { font-size: 2.8rem; margin-bottom: 10px; transition: transform .4s; }
+.social-card strong { font-family: "Cormorant Garamond", serif; font-size: 1.5rem; }
+.social-card span { color: var(--muted); font-size: .88rem; transition: color .4s; }
+.social-card:hover { color: #fff; border-color: transparent; box-shadow: var(--shadow); }
+.social-card:hover::before { opacity: 1; }
+.social-card:hover i { transform: scale(1.2) rotate(-8deg); }
+.social-card:hover span { color: rgba(255, 255, 255, .85); }
+.social-card.whatsapp::before { background: linear-gradient(135deg, #25d366, #128c7e); }
+.social-card.instagram::before { background: linear-gradient(135deg, #f9ce34, #ee2a7b 50%, #6228d7); }
+.social-card.ebay::before { background: linear-gradient(90deg, #e53238 0 25%, #0064d2 25% 50%, #f5af02 50% 75%, #86b817 75%); }
+.social-card.facebook::before { background: linear-gradient(135deg, #1877f2, #0b4fb3); }
+.social-card.tiktok::before { background: linear-gradient(135deg, #111 40%, #fe2c55 100%), #111; box-shadow: inset 6px 0 0 #25f4ee; }
+
+/* ============================================================
+   Hero photo cards, numbers strip, spotlight, how to pay
+   ============================================================ */
+/* Numbers that count up */
+.stats { border-bottom: 1px solid var(--line); }
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+.stat { padding: 34px 16px; text-align: center; border-left: 1px solid var(--line); }
+.stat:first-child { border-left: 0; }
+.stat strong { display: block; font-family: "Cormorant Garamond", serif; font-size: clamp(2rem, 4vw, 3rem); line-height: 1; color: var(--gold); font-variant-numeric: tabular-nums; }
+.stat span { font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+
+/* Spotlight: one watch, big */
+.spot { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.spot-art { position: relative; height: 560px; overflow: hidden; border: 1px solid var(--line); cursor: zoom-in; display: block; width: 100%; }
+.spot-art img { position: absolute; left: 0; top: -8%; width: 100%; height: 116%; object-fit: cover; will-change: transform; }
+.spot-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, transparent 40%, rgba(255, 255, 255, .16) 50%, transparent 60%); background-size: 200% 100%; animation: shimmer 5s linear infinite; pointer-events: none; }
+.spot-tag { position: absolute; z-index: 1; left: 18px; top: 18px; background: var(--gold); color: var(--gold-text); font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; padding: 6px 12px; }
+.spot-text .lead { margin: 16px 0 22px; }
+.spot-specs { display: grid; margin-bottom: 26px; border-top: 1px solid var(--line); }
+.spot-specs div { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: .94rem; }
+.spot-specs span { color: var(--muted); }
+.spot-specs b { font-weight: 400; text-align: right; }
+.spot-price { font-family: "Cormorant Garamond", serif; font-size: 2.2rem; margin-bottom: 20px; }
+.spot-price del { font-size: 1.2rem; color: var(--muted); margin-left: 10px; }
+
+/* Two big brand tiles, edge to edge */
+.promo { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.promo-tile { position: relative; overflow: hidden; height: 600px; display: flex; align-items: flex-end; text-align: left; color: #fff; background: #0a0a0a; }
+.promo-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.78); transition: transform 1.4s cubic-bezier(.2, .7, .2, 1), filter .6s; }
+.promo-tile:hover img { transform: scale(1.07); filter: none; }
+.promo-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, .1) 35%, rgba(0, 0, 0, .82)); }
+.promo-text { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 4px; padding: 44px; width: 100%; }
+.promo-text small { font-size: .72rem; letter-spacing: .24em; text-transform: uppercase; color: #e2c283; }
+.promo-text strong { font-family: "Cormorant Garamond", serif; font-size: clamp(3rem, 6vw, 4.6rem); font-weight: 600; line-height: 1; }
+.promo-text b { font-weight: 400; color: rgba(255, 255, 255, .85); }
+.promo-text u { margin-top: 18px; align-self: flex-start; text-decoration: none; font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; padding-bottom: 6px; border-bottom: 1px solid #e2c283; }
+.promo-text u i { margin-left: 8px; transition: transform .3s; }
+.promo-tile:hover .promo-text u i { transform: translateX(6px); }
+
+/* Delivery, support and payment boxes above the footer */
+.perks { border-top: 1px solid var(--line); padding: 60px 0; }
+.perks-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.perk { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 0 10px; }
+.perk i { width: 64px; height: 64px; margin-bottom: 10px; border-radius: 50%; display: grid; place-items: center; font-size: 1.4rem; color: var(--gold); border: 1px solid var(--gold); transition: .4s; }
+.perk:hover i { background: var(--gold); color: var(--gold-text); transform: translateY(-4px); }
+.perk strong { font-family: "Cormorant Garamond", serif; font-size: 1.35rem; line-height: 1.2; }
+.perk span { color: var(--muted); font-size: .9rem; }
+
+/* How to pay */
+.pay-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+.pay-card { position: relative; padding: 30px 22px; border: 1px solid var(--line); background: var(--card); overflow: hidden; display: flex; flex-direction: column; gap: 8px; animation: rise .7s both; animation-delay: var(--d, 0s); transition: border-color .4s, box-shadow .4s; }
+.pay-card::before { content: ""; position: absolute; left: 0; top: 0; height: 2px; width: 0; background: var(--gold); transition: width .5s; }
+.pay-card:hover { border-color: var(--gold); box-shadow: var(--shadow); }
+.pay-card:hover::before { width: 100%; }
+.pay-card > i { font-size: 2rem; color: var(--gold); margin-bottom: 6px; transition: transform .4s; }
+.pay-card:hover > i { transform: translateY(-4px) scale(1.1); }
+.pay-card h3 { font-size: 1.4rem; }
+.pay-card p { color: var(--muted); font-size: .92rem; flex: 1; }
+.pay-card pre { font: inherit; font-size: .88rem; white-space: pre-wrap; background: var(--bg-alt); border: 1px dashed var(--line); padding: 10px 12px; }
+.pay-card a.link { color: var(--gold); font-size: .76rem; letter-spacing: .14em; text-transform: uppercase; }
+
+/* Contact cards */
+.social-big { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); max-width: 1100px; }
+.social-card.phone::before { background: linear-gradient(135deg, #2b6cb0, #1a365d); }
+.social-card.email::before { background: linear-gradient(135deg, #c9a467, #7a5a2a); }
+.social-card small { font-size: .82rem; opacity: .85; word-break: break-word; }
+
+@media (max-width: 900px) {
+  .promo-tile { height: 460px; }
+  .perks-grid { grid-template-columns: repeat(2, 1fr); gap: 36px 16px; }
+  .story-grid, .spot { grid-template-columns: 1fr; gap: 50px; }
+  .story-art { margin: 0 auto; max-width: 340px; }
+  .spot-art { height: 440px; }
+  .section { padding: 70px 0; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .stat:nth-child(3) { border-left: 0; }
+  .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+@media (max-width: 560px) {
+  .countdown { gap: 8px; }
+  .countdown div { width: 70px; }
+  .countdown strong { font-size: 1.9rem; }
+  .marquee-track span { font-size: 1.2rem; }
+  .banner { padding: 90px 0; }
+  .stat { padding: 24px 8px; }
+  .hero-buttons .btn { flex: 1; justify-content: center; padding-inline: 12px; }
+  .slide-bar { bottom: 22px; }
+  /* Phone: the watch on top, the big word under it */
+  .slide.made { height: auto; }
+  .sv-grid { grid-template-columns: 1fr; grid-template-rows: auto auto; gap: 0; padding-block: 18px 70px; height: auto; }
+  .sv-photo { order: -1; height: 74vw; align-self: auto; justify-self: center; }
+  .sv-text { padding: 0; text-align: center; }
+  .sv-big { font-size: 4.6rem; }
+  .sv-small { margin: 8px 0 20px; letter-spacing: .2em; font-size: .95rem; }
+  .sv-btn { margin: 0; }
+  .sv-small::before { margin: 0 auto 12px; }
+  /* Small card in the bottom corner, so it does not cover the watch face */
+  .sv-chip { left: auto; right: -46px; bottom: 0; padding: 6px 10px; }
+  .sv-chip small, .sv-chip del { display: none; }
+  .sv-chip b { font-size: .95rem; }
+  .sv-chip em { font-size: .85rem; }
+  .sv-ring { width: 118%; }
+  .circle::before { width: 84px; height: 84px; margin-left: -42px; }
+  .slide-bar { justify-content: center; }
+  .circles { justify-content: flex-start; gap: 14px; padding-block: 18px; }
+  .circle { width: 74px; }
+  .c-round { width: 68px; height: 68px; }
+  /* On a phone you swipe the banner; the arrows would sit under the social buttons */
+  .slide-arrows { display: none; }
+  .round-btn { width: 42px; height: 42px; }
+  .row-head { margin-bottom: 24px; }
+  .promo-tile { height: 380px; }
+  .promo-text { padding: 26px 22px; }
+  .perk strong { font-size: 1.15rem; }
+  .spot-art { height: 380px; }
+  .social-big { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .social-card { padding: 28px 10px; }
+}

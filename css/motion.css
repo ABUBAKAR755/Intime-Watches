@@ -1,0 +1,156 @@
+/* ============================================================
+   MOTION — extra animation for the watch pictures and the site.
+   Loaded after shop.css. Everything here is switched off for
+   visitors who ask their device for reduced motion.
+   ============================================================ */
+
+/* ---------- Watch pictures ---------- */
+/* The picture tilts toward the mouse (the mouse position is set by shop.js) */
+.product { --tx: 0deg; --ty: 0deg; }
+.product:hover .product-img img { transform: perspective(900px) rotateX(var(--ty)) rotateY(var(--tx)) scale(1.07); transition: opacity .6s, transform .35s ease-out; }
+
+/* A light band sweeps across the picture once each time the mouse arrives */
+.product-img::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .22) 50%, transparent 65%); transform: translateX(-120%); }
+.product:hover .product-img::after { animation: img-sheen 1.1s ease-out; }
+@keyframes img-sheen { to { transform: translateX(120%); } }
+
+/* Gold card lifts a little on hover */
+.perk, .pay-card { transition: opacity .9s cubic-bezier(.2, .7, .2, 1) var(--d, 0s), transform .9s cubic-bezier(.2, .7, .2, 1) var(--d, 0s), translate .45s cubic-bezier(.2, .7, .2, 1), border-color .4s, box-shadow .4s; }
+.perk:hover, .pay-card:hover { translate: 0 -6px; }
+.perk:hover i, .pay-card:hover i { transform: scale(1.12); }
+.perk i, .pay-card i { transition: transform .4s cubic-bezier(.3, 1.5, .5, 1); }
+
+/* ---------- Whole site ---------- */
+/* Logo in the header: a small turn and grow on hover */
+.logo-mark img { transition: transform .5s cubic-bezier(.3, 1.4, .5, 1); }
+.logo-mark:hover img { transform: rotate(-6deg) scale(1.05); }
+.header.scrolled .logo-mark img { height: 72px; }
+@media (max-width: 760px) { .header.scrolled .logo-mark img { height: 52px; } }
+
+/* Large faint logo behind the hero. "screen" blend makes the picture's black
+   background disappear, so only the white clock shows, like a watermark. */
+.hero-watermark { position: absolute; z-index: 2; left: 50%; top: 50%; width: min(440px, 64vw); translate: -50% -50%; pointer-events: none; opacity: .16; }
+.logo-clock { display: block; width: 100%; height: auto; overflow: visible; fill: #f4f1ea; }
+@media (max-width: 760px) { .hero-watermark { opacity: .1; } }
+
+/* Ticks light up one by one */
+.lc-tick { stroke: #f4f1ea; stroke-width: 3; stroke-linecap: round; opacity: 0; animation: lc-tick-in .6s ease both; animation-delay: calc(var(--i) * .05s + .2s); }
+.lc-tick.major { stroke-width: 9; }
+@keyframes lc-tick-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* Hands: turn from behind into their place when the page opens */
+.lc-set, .lc-second { transform-box: view-box; transform-origin: 200px 200px; }
+.lc-set { transform: rotate(var(--a)); animation: lc-set 2.4s cubic-bezier(.2, .8, .2, 1) .3s both; }
+@keyframes lc-set { from { transform: rotate(calc(var(--a) - 540deg)); } to { transform: rotate(var(--a)); } }
+.lc-hand { stroke: #f4f1ea; stroke-linecap: round; }
+.lc-hour { stroke-width: 12; }
+.lc-minute { stroke-width: 8; }
+.lc-sec { stroke-width: 2.5; stroke: #c9a467; }
+.lc-second { animation: lc-spin 60s linear 2.7s infinite; }
+@keyframes lc-spin { to { transform: rotate(360deg); } }
+.lc-centre { fill: #c9a467; }
+
+/* INTIME: letters open up from narrow to normal spacing */
+.lc-word { font-family: "Jost", sans-serif; font-weight: 300; font-size: 58px; fill: #f4f1ea; letter-spacing: .26em; opacity: 0; animation: lc-word 1.8s cubic-bezier(.2, .7, .2, 1) 1.6s both; }
+@keyframes lc-word { from { opacity: 0; letter-spacing: .02em; } to { opacity: 1; letter-spacing: .26em; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lc-tick, .lc-set, .lc-second, .lc-word { animation: none; }
+  .lc-tick, .lc-word { opacity: 1; }
+}
+
+/* The clock picture in the story section drifts slowly */
+.story-art.in img { animation: story-drift 14s ease-in-out infinite alternate; }
+@keyframes story-drift { from { transform: scale(1); } to { transform: scale(1.04) translateY(-6px); } }
+
+/* Gold rule under the section titles draws itself when the title appears */
+.section .eyebrow { position: relative; display: inline-block; }
+.section .eyebrow::after { content: ""; position: absolute; left: 0; bottom: -6px; width: 100%; height: 1px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 1s cubic-bezier(.2, .7, .2, 1) .3s; }
+.section .reveal.in .eyebrow::after { transform: scaleX(1); }
+
+/* ---------- Page transitions ----------
+   Every page fades in on load. "backwards" (not "both") so the fade
+   does not stay on and block the fade-out below. js/transitions.js adds
+   the "leaving" class before following a link to another page. */
+@keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
+body { animation: page-in .7s ease backwards; }
+body.leaving { opacity: 0; transition: opacity .38s ease; }
+
+/* ---------- Sticky header: shrinks a little after scrolling ---------- */
+.header-row { transition: min-height .4s cubic-bezier(.2, .7, .2, 1); }
+.header.scrolled .header-row { min-height: 64px; }
+
+/* ---------- Buttons: press in when clicked ---------- */
+.btn { transition: scale .2s ease, box-shadow .3s, background-color .3s, color .3s, border-color .3s, transform .3s; }
+.btn:active { scale: .96; }
+
+/* ---------- Mobile menu: slides down and fades; links come in one by one ---------- */
+/* components.css hides the menu with display:none. Here it stays in place
+   and only fades and slides, so both opening and closing can animate. */
+@media (max-width: 900px) {
+  .nav { display: flex; visibility: hidden; opacity: 0; transform: translateY(-14px); pointer-events: none; transition: opacity .35s ease, transform .45s cubic-bezier(.2, .7, .2, 1), visibility 0s .45s; }
+  .nav.open { display: flex; animation: none; visibility: visible; opacity: 1; transform: none; pointer-events: auto; transition: opacity .35s ease, transform .45s cubic-bezier(.2, .7, .2, 1), visibility 0s; }
+  .nav.open a { animation: nav-item .5s cubic-bezier(.2, .7, .2, 1) both; }
+  .nav.open a:nth-child(1) { animation-delay: .08s; }
+  .nav.open a:nth-child(2) { animation-delay: .14s; }
+  .nav.open a:nth-child(3) { animation-delay: .2s; }
+  .nav.open a:nth-child(4) { animation-delay: .26s; }
+  .nav.open a:nth-child(5) { animation-delay: .32s; }
+  .nav.open a:nth-child(6) { animation-delay: .38s; }
+}
+@keyframes nav-item { from { opacity: 0; transform: translateX(-18px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Footer: columns rise in as you scroll to them ----------
+   Scroll-linked CSS (no script). Browsers without it simply show the footer. */
+@supports (animation-timeline: view()) {
+  .footer-grid > div { animation: foot-in linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+  .footer-grid > div:nth-child(2) { animation-range: entry 8% entry 60%; }
+  .footer-grid > div:nth-child(3) { animation-range: entry 16% entry 68%; }
+  .footer-grid > div:nth-child(4) { animation-range: entry 24% entry 76%; }
+}
+@keyframes foot-in { from { opacity: 0; transform: translateY(36px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .product:hover .product-img img { transform: scale(1.07); }
+  .product:hover .product-img::after, .story-art.in img { animation: none; }
+  .perk, .pay-card, .section .eyebrow::after, .nav, .nav.open, .btn { transition: none; }
+  .nav.open a, body { animation: none; }
+  .footer-grid > div { animation: none; }
+  body.leaving { transition: none; }
+}
+
+/* ============================================================
+   SHOPPING ANIMATIONS
+   ============================================================ */
+
+/* ---------- Add to cart button: spinner, then a tick that draws itself ---------- */
+.add-btn, [data-add] { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+[data-add].busy { pointer-events: none; }
+.btn-spin { width: 15px; height: 15px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin .6s linear infinite; }
+.btn-tick { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24; stroke-dashoffset: 24; animation: tick-draw .45s ease-out .05s forwards; }
+@keyframes tick-draw { to { stroke-dashoffset: 0; } }
+[data-add].added { background: var(--gold); border-color: var(--gold); color: var(--gold-text); animation: added-pop .4s cubic-bezier(.3, 1.5, .5, 1); }
+@keyframes added-pop { 0% { scale: .94; } 100% { scale: 1; } }
+
+/* ---------- Fly to cart: the small watch picture, and the cart giving a little shake when it lands ---------- */
+.cart-flyer { position: fixed; z-index: 300; object-fit: cover; border-radius: 50%; pointer-events: none; box-shadow: 0 0 0 2px var(--gold), 0 12px 30px rgba(0, 0, 0, .35); will-change: transform; }
+.cart-land { animation: cart-land .55s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes cart-land { 0% { rotate: 0deg; scale: 1; } 25% { rotate: -12deg; scale: 1.18; } 55% { rotate: 8deg; } 100% { rotate: 0deg; scale: 1; } }
+.cart-land .cart-count { animation: pop .45s; }
+
+/* ---------- Filter shuffle: cards moved by js/shop.js skip the normal entrance ---------- */
+.product.shuffled { animation: none; }
+
+/* ---------- Sale countdown: each number flips down when it changes ---------- */
+.countdown div { perspective: 300px; }
+.countdown strong.flip { animation: cd-flip .5s cubic-bezier(.3, .9, .4, 1); transform-origin: 50% 50%; }
+@keyframes cd-flip {
+  0%   { transform: rotateX(80deg); opacity: 0; }
+  60%  { transform: rotateX(-12deg); opacity: 1; }
+  100% { transform: rotateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-spin, .countdown strong.flip, [data-add].added, .cart-land, .cart-land .cart-count { animation: none; }
+  .btn-tick { animation: none; stroke-dashoffset: 0; }
+}

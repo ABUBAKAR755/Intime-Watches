@@ -1,0 +1,94 @@
+{
+  "_note": "Starting data for the shop. It is copied into the database the first time the server runs. After that, change products, prices and contact details from the ADMIN PANEL (not here). Prices below are SAMPLE prices.",
+  "settings": {
+    "whatsapp": "447000000000",
+    "phoneUK": "",
+    "phonePK": "",
+    "email": "",
+    "paypal": "",
+    "ebay": "https://www.ebay.com/usr/zeewatches.pk",
+    "bankUK": "",
+    "bankPK": "",
+    "tiktok": "",
+    "facebook": "https://www.facebook.com/share/1Fj4Jb8FGK/?mibextid=wwXIfr",
+    "banners": [],
+    "instagram": "https://www.instagram.com/intime_55",
+    "announceUK": "Worldwide delivery · Pay by PayPal, bank transfer or eBay",
+    "announcePK": "Worldwide delivery · Cash on delivery available",
+    "deliveryUK": 0,
+    "deliveryPK": 0,
+    "saleEnd": "2026-11-30T23:59:59"
+  },
+  "products": [
+    {
+      "id": "seiko-honeycomb-green", "name": "Honeycomb Green", "brand": "Seiko", "type": "Classic", "strap": "Steel", "images": 4,
+      "priceGBP": 149, "oldGBP": 179, "pricePKR": 42000, "oldPKR": 50000, "stock": 3, "badge": "",
+      "desc": "Deep green honeycomb dial that changes with the light, a fluted bezel and a steel bracelet. Automatic movement you can see through the glass case back.",
+      "specs": [["Movement", "Automatic"], ["Dial", "Green honeycomb"], ["Bracelet", "Stainless steel, folding clasp"], ["Case back", "See-through glass"], ["Date", "Yes"]],
+      "ebayUrl": "", "showUK": true, "showPK": true
+    },
+    {
+      "id": "seiko-honeycomb-blue", "name": "Honeycomb Blue", "brand": "Seiko", "type": "Classic", "strap": "Steel", "images": 5,
+      "priceGBP": 149, "oldGBP": 0, "pricePKR": 42000, "oldPKR": 0, "stock": 3, "badge": "New",
+      "desc": "Bright royal blue honeycomb dial with a fluted bezel and a steel bracelet. Automatic movement with a see-through case back.",
+      "specs": [["Movement", "Automatic"], ["Dial", "Blue honeycomb"], ["Bracelet", "Stainless steel, folding clasp"], ["Case back", "See-through glass"], ["Date", "Yes"]],
+      "ebayUrl": "", "showUK": true, "showPK": true
+    },
+    {
+      "id": "seiko-5-sports-rally-navy", "name": "5 Sports Rally Navy", "brand": "Seiko", "type": "Sport", "strap": "Leather", "images": 5,
+      "priceGBP": 119, "oldGBP": 0, "pricePKR": 34000, "oldPKR": 0, "stock": 2, "badge": "Hot",
+      "desc": "A colourful rally-style sports watch with a navy dial, day and date window and a brown leather strap.",
+      "specs": [["Movement", "Automatic, 21 jewels"], ["Dial", "Navy with rally ring"], ["Strap", "Brown leather"], ["Water resist", "70 m (on dial)"], ["Day & date", "Yes"]],
+      "ebayUrl": "", "showUK": true, "showPK": true
+    },
+    {
+      "id": "rado-golden-horse-black", "name": "Golden Horse Black", "brand": "Rado", "type": "Dress", "strap": "Steel", "images": 3,
+      "priceGBP": 189, "oldGBP": 0, "pricePKR": 55000, "oldPKR": 0, "stock": 2, "badge": "",
+      "desc": "A clean black sunburst dial with the red anchor and seahorse mark, a date window and a beads-of-rice steel bracelet.",
+      "specs": [["Movement", "Automatic"], ["Dial", "Black sunburst"], ["Bracelet", "Stainless steel, beads-of-rice"], ["Date", "Yes"]],
+      "ebayUrl": "", "showUK": true, "showPK": true
+    },
+    {
+      "id": "seiko-square-ice-blue", "name": "Square Ice Blue", "brand": "Seiko", "type": "Dress", "strap": "Steel", "images": 3,
+      "priceGBP": 139, "oldGBP": 165, "pricePKR": 39000, "oldPKR": 46000, "stock": 2, "badge": "",
+      "desc": "A square steel case with an ice blue dial and Roman numerals. Automatic movement, visible through the glass case back.",
+      "specs": [["Movement", "Automatic"], ["Dial", "Ice blue, Roman numerals"], ["Bracelet", "Stainless steel"], ["Case back", "See-through glass"]],
+      "ebayUrl": "", "showUK": true, "showPK": true
+    },
+    {
+      "id": "seiko-honeycomb-silver", "name": "Honeycomb Silver", "brand": "Seiko", "type": "Classic", "strap": "Steel", "images": 4,
+      "priceGBP": 149, "oldGBP": 0, "pricePKR": 42000, "oldPKR": 0, "stock": 3, "badge": "",
+      "desc": "Silver-white honeycomb dial with a fluted bezel and a steel bracelet. Automatic movement with a see-through case back.",
+      "specs": [["Movement", "Automatic"], ["Dial", "Silver honeycomb"], ["Bracelet", "Stainless steel, folding clasp"], ["Case back", "See-through glass"], ["Date", "Yes"]],
+      "ebayUrl": "", "showUK": true, "showPK": true
+    },
+    {
+      "id": "seiko-two-tone-rose", "name": "Two-Tone Rose", "brand": "Seiko", "type": "Sport", "strap": "Steel", "images": 2,
+      "priceGBP": 159, "oldGBP": 0, "pricePKR": 45000, "oldPKR": 0, "stock": 2, "badge": "New",
+      "desc": "Black dial with a black and brown 24-hour bezel and a steel and rose-gold colour bracelet. Automatic movement with date.",
+      "specs": [["Movement", "Automatic"], ["Dial", "Black"], ["Bezel", "Black and brown, 24-hour"], ["Bracelet", "Two-tone steel and rose-gold colour"], ["Date", "Yes"]],
+      "ebayUrl": "", "showUK": true, "showPK": true
+    },
+    {
+      "id": "seiko-5-sports-rally-black", "name": "5 Sports Rally Black", "brand": "Seiko", "type": "Sport", "strap": "Leather", "images": 4,
+      "priceGBP": 119, "oldGBP": 139, "pricePKR": 34000, "oldPKR": 39000, "stock": 2, "badge": "",
+      "desc": "Rally-style sports watch with a black dial, orange and teal ring, day and date window and a black leather strap.",
+      "specs": [["Movement", "Automatic, 21 jewels"], ["Dial", "Black with rally ring"], ["Strap", "Black genuine leather"], ["Water resist", "70 m (on dial)"], ["Day & date", "Yes"]],
+      "ebayUrl": "", "showUK": true, "showPK": true
+    },
+    {
+      "id": "seiko-honeycomb-black", "name": "Honeycomb Black", "brand": "Seiko", "type": "Classic", "strap": "Steel", "images": 3,
+      "priceGBP": 149, "oldGBP": 0, "pricePKR": 42000, "oldPKR": 0, "stock": 3, "badge": "",
+      "desc": "Black honeycomb dial with a fluted bezel and a steel bracelet. Automatic movement with a date window.",
+      "specs": [["Movement", "Automatic"], ["Dial", "Black honeycomb"], ["Bracelet", "Stainless steel"], ["Date", "Yes"]],
+      "ebayUrl": "", "showUK": true, "showPK": true
+    },
+    {
+      "id": "rado-golden-horse-silver", "name": "Golden Horse Silver", "brand": "Rado", "type": "Dress", "strap": "Steel", "images": 2,
+      "priceGBP": 189, "oldGBP": 0, "pricePKR": 55000, "oldPKR": 0, "stock": 2, "badge": "",
+      "desc": "A bright silver dial with the red anchor and seahorse mark, a date window and a beads-of-rice steel bracelet.",
+      "specs": [["Movement", "Automatic"], ["Dial", "Silver"], ["Bracelet", "Stainless steel, beads-of-rice"], ["Date", "Yes"]],
+      "ebayUrl": "", "showUK": true, "showPK": true
+    }
+  ]
+}

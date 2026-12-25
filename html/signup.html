@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign up — Intime Watches</title>
+
+  <script>
+    document.documentElement.classList.add('js');
+    // The shop is always black (no light theme)
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/auth.css">
+  <link rel="stylesheet" href="../css/motion.css">
+</head>
+<body class="auth-page">
+
+  <div class="auth">
+
+    <!-- Left side: brand picture (always dark, like the logo) -->
+    <aside class="auth-art">
+      <div class="auth-art-inner">
+        <a href="index.html" class="logo">Intime</a>
+        <div>
+          <h2>Start your<br><em>story</em></h2>
+          <p>Create an account to order faster, save watches you love and follow your orders.</p>
+        </div>
+        <small>YOUR TIME, YOUR STORY</small>
+      </div>
+    </aside>
+
+    <!-- Right side: the form -->
+    <main class="auth-main">
+      <div class="auth-top">
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to shop</a>
+      </div>
+
+      <div class="auth-box rise">
+        <a href="index.html" class="logo auth-logo-mobile">Intime</a>
+        <p class="eyebrow">My account</p>
+        <h1>Create account</h1>
+        <p class="auth-sub">Already have an account? <a href="login.html">Log in</a></p>
+
+        <form class="auth-form" id="authForm" novalidate>
+          <label class="field">
+            <span>Full name</span>
+            <div class="input"><i class="fa-regular fa-user"></i>
+              <input type="text" name="name" placeholder="Your name" autocomplete="name" required>
+            </div>
+            <em class="error"></em>
+          </label>
+
+          <div class="field-pair">
+            <label class="field">
+              <span>Email address</span>
+              <div class="input"><i class="fa-regular fa-envelope"></i>
+                <input type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+              </div>
+              <em class="error"></em>
+            </label>
+
+            <label class="field">
+              <span>Phone number</span>
+              <div class="input"><i class="fa-solid fa-phone"></i>
+                <input type="tel" name="phone" placeholder="07xxx xxxxxx" autocomplete="tel" required>
+              </div>
+              <em class="error"></em>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Password</span>
+            <div class="input"><i class="fa-solid fa-lock"></i>
+              <input type="password" name="password" placeholder="At least 8 characters" autocomplete="new-password" required>
+              <button type="button" class="eye" aria-label="Show password"><i class="fa-regular fa-eye"></i></button>
+            </div>
+            <div class="strength" id="strength"><i></i><i></i><i></i><i></i><b></b></div>
+            <em class="error"></em>
+          </label>
+
+          <label class="field">
+            <span>Confirm password</span>
+            <div class="input"><i class="fa-solid fa-lock"></i>
+              <input type="password" name="confirm" placeholder="Type the password again" autocomplete="new-password" required>
+            </div>
+            <em class="error"></em>
+          </label>
+
+          <label class="check"><input type="checkbox" name="terms" required> <span>I agree to the Terms of Service and Privacy Policy</span></label>
+          <em class="error" id="termsError"></em>
+
+          <button type="submit" class="btn btn-gold auth-submit">Create account <i class="fa-solid fa-arrow-right"></i></button>
+          <p class="auth-note" id="authNote" role="status"></p>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/transitions.js"></script>
+  <script src="../js/auth.js"></script>
+</body>
+</html>
