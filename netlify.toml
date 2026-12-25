@@ -1,0 +1,25 @@
+# Netlify settings. The site is plain files: nothing to build.
+# (On Netlify there is no Python server, so the shop shows the products
+#  from data/seed.json and orders go by WhatsApp. The admin panel needs server.py.)
+[build]
+  publish = "."
+  command = "echo 'No build needed'"
+
+# Open the shop straight away
+[[redirects]]
+  from = "/"
+  to = "/html/index.html"
+  status = 302
+
+# Never serve the server code or the database
+[[redirects]]
+  from = "/server.py"
+  to = "/html/index.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/data/*.db"
+  to = "/html/index.html"
+  status = 404
+  force = true
